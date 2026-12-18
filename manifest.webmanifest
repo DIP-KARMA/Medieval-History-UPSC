@@ -1,0 +1,16 @@
+{
+  "name": "Little Recall \u2014 UPSC Revision",
+  "short_name": "Little Recall",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff9f8",
+  "theme_color": "#f7e8ec",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7e8ec">
+  <title>Little Recall — UPSC Revision</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✿</div>
+    <div><div class="brand">little recall</div><div class="tagline">small cards · big progress</div></div>
+    <button class="icon-button" id="backupBtn" title="Export backup" aria-label="Export backup">↥</button>
+  </header>
+
+  <main class="wrap">
+    <section class="welcome">
+      <p class="eyebrow">YOUR PERSONAL REVISION SPACE</p>
+      <h1>A little every day<br><span>goes a long way.</span></h1>
+      <p class="subtext">Keep your UPSC learning fresh, one recall at a time.</p>
+      <div class="stats">
+        <div><strong id="dueCount">0</strong><span>Due today</span></div>
+        <div><strong id="totalCount">0</strong><span>Total cards</span></div>
+        <div><strong id="streakCount">0</strong><span>Day streak</span></div>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">YOUR LIBRARY</p><h2>Subjects & chapters</h2></div>
+      <label class="import-button" for="csvInput">＋ Import CSV</label>
+      <input id="csvInput" type="file" accept=".csv,text/csv" hidden>
+    </section>
+
+    <section class="subject-card">
+      <div class="subject-icon">📜</div>
+      <div class="subject-content">
+        <div class="subject-title">History</div>
+        <div class="subject-subtitle">Build your historical perspective</div>
+      </div>
+      <span class="subject-count" id="historyCount">0 cards</span>
+    </section>
+
+    <section class="subsection">
+      <div class="subsection-heading">
+        <div><span class="dot"></span><strong>Medieval History</strong></div>
+        <span class="muted">PASTEL ARCHIVE</span>
+      </div>
+      <div id="deckList" class="deck-list">
+        <div class="empty-state">Your chapter decks will appear here.<br>Import your first chapter CSV to begin 🌷</div>
+      </div>
+    </section>
+
+    <section class="study-panel" id="studyPanel" hidden>
+      <div class="study-top">
+        <button class="text-button" id="backBtn">← Library</button>
+        <span id="studyDeckName" class="muted"></span>
+        <span id="cardPosition" class="muted"></span>
+      </div>
+      <div class="progress-track"><div id="studyProgress"></div></div>
+      <button class="flashcard" id="flashcard" aria-label="Tap to flip flashcard">
+        <span class="card-label" id="cardLabel">QUESTION</span>
+        <span class="card-text" id="cardText">Your card will appear here.</span>
+        <span class="flip-hint">Tap card to flip ↻</span>
+      </button>
+      <div class="review-actions" id="reviewActions" hidden>
+        <button class="again" id="againBtn">↺ Again</button>
+        <button class="remembered" id="rememberedBtn">✓ Remembered</button>
+      </div>
+      <p class="study-note" id="studyNote">Try to recall the answer before flipping the card.</p>
+    </section>
+
+    <section class="tools-row">
+      <button class="secondary-button" id="restoreBtn">Import backup</button>
+      <input type="file" id="restoreInput" accept=".json,application/json" hidden>
+      <button class="secondary-button" id="resetBtn">Reset study progress</button>
+    </section>
+
+    <footer>
+      <p>Made for your daily UPSC revision ♡</p>
+      <p class="tiny">Your cards are currently saved on this device/browser. Use Export backup to keep a copy.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
